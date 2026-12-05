@@ -1,4 +1,3 @@
-
 /* =========================================
    KHAZIITECH NAVIGATION
 ========================================= */
@@ -10,7 +9,6 @@ if (menuToggle && navLinks) {
 
     function closeMobileMenu() {
         navLinks.classList.remove("active");
-
         menuToggle.setAttribute("aria-expanded", "false");
         menuToggle.textContent = "☰";
     }
@@ -19,35 +17,40 @@ if (menuToggle && navLinks) {
 
         const isOpen = navLinks.classList.toggle("active");
 
-        menuToggle.setAttribute(
-            "aria-expanded",
-            String(isOpen)
-        );
-
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
         menuToggle.textContent = isOpen ? "✕" : "☰";
 
     });
 
     navLinks.querySelectorAll("a").forEach(function (link) {
-
         link.addEventListener("click", closeMobileMenu);
-
     });
 
     document.addEventListener("keydown", function (event) {
-
         if (event.key === "Escape") {
             closeMobileMenu();
         }
-
     });
 
 }
 
 
-/* =====================================
-   KHAZIITECH EMAILJS CONTACT FORM
-===================================== */
+/* =========================================
+   KHAZIITECH EMAILJS INITIALIZATION
+========================================= */
+
+const EMAILJS_PUBLIC_KEY = "edlb44s9vOKnb_Hcj";
+
+if (window.emailjs) {
+    window.emailjs.init({
+        publicKey: EMAILJS_PUBLIC_KEY
+    });
+}
+
+
+/* =========================================
+   KHAZIITECH CONTACT FORM
+========================================= */
 
 const contactForm = document.getElementById("contactForm");
 const formStatus = document.getElementById("formStatus");
@@ -63,13 +66,10 @@ if (contactForm && formStatus) {
         );
 
         if (!window.emailjs) {
-
             formStatus.textContent =
                 "The contact service is unavailable. Please try again later.";
-
             formStatus.style.color = "#D93025";
             return;
-
         }
 
         if (submitButton) {
@@ -82,7 +82,7 @@ if (contactForm && formStatus) {
 
         try {
 
-            await emailjs.sendForm(
+            await window.emailjs.sendForm(
                 "service_lo34nkg",
                 "template_xpcqjld",
                 contactForm
@@ -92,7 +92,6 @@ if (contactForm && formStatus) {
                 "Message sent successfully! Thank you for contacting KhaziiTech.";
 
             formStatus.style.color = "#008B70";
-
             contactForm.reset();
 
         } catch (error) {
